@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARKX | Smart Classroom</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #070b18;
+  --panel: #10182b;
+  --blue: #32d7ff;
+  --purple: #9b75ff;
+  --white: #f4f7ff;
+  --muted: #a4b1cc;
+}
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter, sans-serif;
+  overflow-x:hidden;
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(circle at 15% 20%,#123c6650,transparent 35%),
+    radial-gradient(circle at 85% 60%,#572a8540,transparent 35%);
+}
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  opacity:.15;
+  background-image:linear-gradient(#33415b 1px,transparent 1px),
+  linear-gradient(90deg,#33415b 1px,transparent 1px);
+  background-size:45px 45px;
+  mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+a { color:inherit; text-decoration:none; }
+nav {
+  position:fixed;
+  top:0; width:100%;
+  z-index:100;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#070b18dc;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid #ffffff12;
+}
+.logo {
+  font-family:Orbitron,sans-serif;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:3px;
+  color:var(--blue);
+  text-shadow:0 0 18px #32d7ff80;
+}
+.nav-links { display:flex; gap:27px; }
+.nav-links a { font-size:13px; color:var(--muted); transition:.3s; }
+.nav-links a:hover { color:var(--blue); }
+.menu-btn {
+  display:none; background:none; border:0;
+  color:white; font-size:26px; cursor:pointer;
+}
+section { padding:105px 8%; }
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding-top:130px;
+}
+.hero-content { max-width:950px; }
+.tag {
+  display:inline-block;
+  border:1px solid #32d7ff65;
+  color:var(--blue);
+  padding:9px 18px;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:28px;
+  background:#32d7ff0b;
+}
+h1 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(35px,6vw,70px);
+  line-height:1.2;
+  margin-bottom:25px;
+}
+.gradient {
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p {
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.8;
+  max-width:750px;
+  margin:auto;
+}
+.btn {
+  display:inline-block;
+  margin-top:35px;
+  padding:15px 28px;
+  border-radius:8px;
+  background:linear-gradient(100deg,#20cfff,#8870ff);
+  color:#07101d;
+  font-weight:800;
+  font-size:14px;
+  transition:.3s;
+}
+.btn:hover { transform:translateY(-5px); box-shadow:0 0 30px #32d7ff65; }
+.hero-orb {
+  position:absolute;
+  width:250px; height:250px;
+  border-radius:50%;
+  border:1px solid #32d7ff30;
+  box-shadow:0 0 70px #32d7ff18,inset 0 0 70px #9b75ff18;
+  animation:float 5s ease-in-out infinite;
+  z-index:-1;
+}
+@keyframes float {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-25px) scale(1.06); }
+}
+.section-title {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(25px,4vw,38px);
+  text-align:center;
+  margin-bottom:15px;
+}
+.section-sub {
+  text-align:center;
+  color:var(--muted);
+  max-width:700px;
+  line-height:1.7;
+  margin:0 auto 55px;
+}
+.glow-line {
+  width:65px; height:3px;
+  margin:18px auto 25px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  border-radius:10px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+.card {
+  background:linear-gradient(145deg,#141f35,#0c1222);
+  border:1px solid #ffffff12;
+  border-radius:16px;
+  padding:28px;
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+.card::before {
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  transform:scaleX(0);
+  transition:.35s;
+}
+.card:hover {
+  transform:translateY(-8px);
+  border-color:#32d7ff55;
+  box-shadow:0 15px 40px #0006;
+}
+.card:hover::before { transform:scaleX(1); }
+.card .icon { font-size:34px; margin-bottom:18px; }
+.card h3 { font-size:18px; margin-bottom:12px; }
+.card p, .card li { color:var(--muted); font-size:14px; line-height:1.8; }
+.card ul { padding-left:18px; }
+.split {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.highlight {
+  border-left:3px solid var(--blue);
+  padding:15px 20px;
+  background:#32d7ff0b;
+  margin-top:20px;
+  color:var(--muted);
+  line-height:1.8;
+}
+.architecture {
+  max-width:850px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.arch-box {
+  width:min(100%,550px);
+  text-align:center;
+  padding:19px;
+  border:1px solid #32d7ff60;
+  border-radius:12px;
+  background:#101d34;
+  box-shadow:0 0 25px #32d7ff10;
+}
+.arch-box strong { color:var(--blue); display:block; margin-bottom:6px; }
+.arch-box span { color:var(--muted); font-size:13px; }
+.arrow { color:var(--purple); font-size:24px; }
+.team-card {
+  max-width:600px;
+  margin:auto;
+  text-align:center;
+  padding:45px 25px;
+  background:linear-gradient(145deg,#14243c,#17132e);
+  border:1px solid #32d7ff55;
+  border-radius:22px;
+  box-shadow:0 0 50px #32d7ff12;
+}
+.team-logo {
+  font-family:Orbitron,sans-serif;
+  font-size:45px;
+  font-weight:800;
+  letter-spacing:5px;
+  color:var(--blue);
+  text-shadow:0 0 25px #32d7ff80;
+  margin-bottom:20px;
+}
+.team-card p { color:var(--muted); line-height:2; }
+footer {
+  text-align:center;
+  padding:35px 15px;
+  border-top:1px solid #ffffff12;
+  color:var(--muted);
+  font-size:13px;
+}
+footer span { color:var(--blue); }
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.show { opacity:1; transform:translateY(0); }
+.top-btn {
+  position:fixed;
+  bottom:25px; right:25px;
+  border:0; border-radius:50%;
+  width:45px; height:45px;
+  background:var(--blue);
+  color:#07101d;
+  font-size:22px;
+  cursor:pointer;
+  display:none;
+  z-index:90;
+}
+@media(max-width:800px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:65px; left:0; width:100%;
+    background:#0b1122;
+    flex-direction:column;
+    padding:25px 8%;
+    gap:20px;
+  }
+  .nav-links.active { display:flex; }
+  .menu-btn { display:block; }
+  .split { grid-template-columns:1fr; }
+  section { padding:85px 6%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#home">SPARKX.</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">ABOUT</a>
+    <a href="#problem">PROBLEM</a>
+    <a href="#components">COMPONENTS</a>
+    <a href="#working">WORKING</a>
+    <a href="#applications">APPLICATIONS</a>
+    <a href="#team">TEAM</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb"></div>
+  <div class="hero-content reveal">
+    <div class="tag">SMART TECHNOLOGY • SMARTER TOMORROW</div>
+    <h1>
+      SMART CLASSROOM<br>
+      <span class="gradient">OCCUPANCY & POWER</span><br>
+      OPTIMIZATION
+    </h1>
+    <p>
+      An intelligent classroom automation concept designed to monitor
+      room occupancy and help optimize electrical power usage through
+      sensor-based control.
+    </p>
+    <a href="#about" class="btn">EXPLORE THE PROJECT&nbsp; →</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title reveal">ABOUT THE PROJECT</h2>
+  <div class="glow-line"></div>
+  <p class="section-sub reveal">
+    Bringing intelligence and efficiency into everyday classroom environments.
+  </p>
+  <div class="split reveal">
+    <div class="card">
+      <div class="icon">🏫</div>
+      <h3>Smart Classroom Concept</h3>
+      <p>
+        This project uses an Arduino Nano and sensors to detect classroom
+        entry and exit activity. Based on the estimated occupancy and
+        surrounding light conditions, the system can control selected
+        electrical devices.
+      </p>
+    </div>
+    <div>
+      <h3 class="gradient" style="font-size:25px;margin-bottom:18px;">
+        Technology with a Purpose
+      </h3>
+      <p style="color:var(--muted);line-height:2;">
+        The main idea is to reduce unnecessary energy usage while making
+        classroom management more convenient. An OLED display provides
+        useful system information to the user.
+      </p>
+      <div class="highlight">
+        Detect occupancy. Understand lighting conditions.
+        Automate selected electrical loads.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM AND SOLUTION -->
+<section id="problem">
+  <h2 class="section-title reveal">PROBLEM & SOLUTION</h2>
+  <div class="glow-line"></div>
+  <p class="section-sub reveal">
+    A practical approach to everyday classroom energy challenges.
+  </p>
+  <div class="grid">
+    <div class="card reveal">
+      <div class="icon">⚠️</div>
+      <h3>The Problem</h3>
+      <ul>
+        <li>Lights may remain ON in empty classrooms.</li>
+        <li>Electrical devices may run unnecessarily.</li>
+        <li>Manual monitoring takes time.</li>
+        <li>Energy can be wasted without occupancy awareness.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <div class="icon">💡</div>
+      <h3>Our Solution</h3>
+      <ul>
+        <li>IR sensors detect entry and exit activity.</li>
+        <li>Arduino Nano processes sensor signals.</li>
+        <li>LDR senses surrounding light levels.</li>
+        <li>Relay-based control manages selected loads.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objectives">
+  <h2 class="section-title reveal">PROJECT OBJECTIVES</h2>
+  <div class="glow-line"></div>
+  <div class="grid">
+    <div class="card reveal"><div class="icon">🎯</div><h3>Occupancy Detection</h3><p>Estimate the number of people entering and leaving the classroom.</p></div>
+    <div class="card reveal"><div class="icon">⚡</div><h3>Power Optimization</h3><p>Help avoid unnecessary operation of selected electrical loads.</p></div>
+    <div class="card reveal"><div class="icon">🌤️</div><h3>Light Monitoring</h3><p>Use an LDR sensor to detect surrounding light conditions.</p></div>
+    <div class="card reveal"><div class="icon">📟</div><h3>Live Information</h3><p>Display occupancy and system status on an OLED screen.</p></div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section id="components">
+  <h2 class="section-title reveal">HARDWARE COMPONENTS</h2>
+  <div class="glow-line"></div>
+  <p class="section-sub reveal">
+    The essential electronic components used in our prototype.
+  </p>
+  <div class="grid">
+    <div class="card reveal"><div class="icon">🧠</div><h3>Arduino Nano</h3><p>The main controller that processes sensor inputs and controls the system.</p></div>
+    <div class="card reveal"><div class="icon">📡</div><h3>IR Sensors × 2</h3><p>Used to detect entry and exit activity.</p></div>
+    <div class="card reveal"><div class="icon">🌞</div><h3>LDR Module</h3><p>Detects the surrounding light intensity.</p></div>
+    <div class="card reveal"><div class="icon">📟</div><h3>OLED Display</h3><p>Displays occupancy count and system status.</p></div>
+    <div class="card reveal"><div class="icon">🔌</div><h3>5V Relay Module</h3><p>Provides switching control for a compatible electrical load.</p></div>
+    <div class="card reveal"><div class="icon">🌀</div><h3>5V DC Mini Fan</h3><p>A demonstration load for the automation prototype.</p></div>
+    <div class="card reveal"><div class="icon">🔔</div><h3>Buzzer</h3><p>Provides an audible indication for selected events.</p></div>
+    <div class="card reveal"><div class="icon">🔘</div><h3>Push Button</h3><p>Provides manual input for user control.</p></div>
+    <div class="card reveal"><div class="icon">🔋</div><h3>Power Bank</h3><p>Supplies portable power to the low-voltage prototype.</p></div>
+    <div class="card reveal"><div class="icon">🧩</div><h3>Breadboard & Wires</h3><p>Used for assembling and connecting the electronic circuit.</p></div>
+  </div>
+</section>
+
+<!-- WORKING -->
+<section id="working">
+  <h2 class="section-title reveal">HOW DOES IT WORK?</h2>
+  <div class="glow-line"></div>
+  <p class="section-sub reveal">
+    A simple flow of sensing, processing, displaying and controlling.
+  </p>
+  <div class="architecture reveal">
+    <div class="arch-box">
+      <strong>01 · INPUT SENSORS</strong>
+      <span>IR Entry Sensor • IR Exit Sensor • LDR</span>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="arch-box">
+      <strong>02 · PROCESSING UNIT</strong>
+      <span>Arduino Nano processes sensor signals and occupancy count</span>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="arch-box">
+      <strong>03 · OUTPUT & DISPLAY</strong>
+      <span>OLED Display • Buzzer • Relay Module</span>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="arch-box">
+      <strong>04 · AUTOMATION</strong>
+      <span>Selected low-voltage demonstration loads</span>
+    </div>
+  </div>
+  <div class="highlight" style="max-width:850px;margin:35px auto 0;">
+    <strong style="color:var(--blue);">Working Principle:</strong>
+    When a person passes the entry or exit sensors, the Arduino updates
+    the occupancy count. The LDR provides light-level information.
+    Based on the programmed conditions, the controller updates the display
+    and operates the connected outputs.
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <h2 class="section-title reveal">KEY ADVANTAGES</h2>
+  <div class="glow-line"></div>
+  <div class="grid">
+    <div class="card reveal"><div class="icon">⚡</div><h3>Energy Awareness</h3><p>Encourages more responsible use of classroom electricity.</p></div>
+    <div class="card reveal"><div class="icon">🤖</div><h3>Automation</h3><p>Reduces the need for repeated manual switching.</p></div>
+    <div class="card reveal"><div class="icon">📊</div><h3>Easy Monitoring</h3><p>Provides useful occupancy and system status information.</p></div>
+    <div class="card reveal"><div class="icon">🔧</div><h3>Expandable Design</h3><p>Can be extended with additional sensors and control features.</p></div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section id="applications">
+  <h2 class="section-title reveal">REAL-WORLD APPLICATIONS</h2>
+  <div class="glow-line"></div>
+  <div class="grid">
+    <div class="card reveal"><div class="icon">🏫</div><h3>Classrooms</h3><p>Occupancy-aware control of selected classroom devices.</p></div>
+    <div class="card reveal"><div class="icon">🏢</div><h3>Office Rooms</h3><p>Support energy-conscious room management.</p></div>
+    <div class="card reveal"><div class="icon">📚</div><h3>Libraries</h3><p>Help manage lighting and selected devices in shared spaces.</p></div>
+    <div class="card reveal"><div class="icon">🧪</div><h3>Laboratories</h3><p>Explore sensor-based automation in lab environments.</p></div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <h2 class="section-title reveal">FUTURE ENHANCEMENTS</h2>
+  <div class="glow-line"></div>
+  <div class="grid">
+    <div class="card reveal"><div class="icon">📱</div><h3>Mobile Monitoring</h3><p>Explore a mobile dashboard for remote status monitoring.</p></div>
+    <div class="card reveal"><div class="icon">☁️</div><h3>Cloud Integration</h3><p>Store and analyze classroom usage data.</p></div>
+    <div class="card reveal"><div class="icon">📈</div><h3>Energy Analytics</h3><p>Study energy usage patterns and identify improvement opportunities.</p></div>
+    <div class="card reveal"><div class="icon">🧠</div><h3>Advanced Automation</h3><p>Explore smarter control strategies and additional sensors.</p></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <h2 class="section-title reveal">MEET THE TEAM</h2>
+  <div class="glow-line"></div>
+  <p class="section-sub reveal">Ideas become innovation when teamwork comes together.</p>
+  <div class="team-card reveal">
+    <div class="team-logo">SPARKX</div>
+    <h2 style="font-family:Orbitron,sans-serif;font-size:23px;margin-bottom:15px;">
+      INNOVATION STARTS HERE
+    </h2>
+    <p>
+      KPR Institute of Engineering and Technology<br>
+      <strong style="color:var(--blue);">First Year Students</strong>
+    </p>
+    <div class="glow-line"></div>
+    <p>Smart Classroom Occupancy & Power Optimization</p>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="team-card reveal">
+    <div class="tag">BUILDING A SMARTER FUTURE</div>
+    <h2 class="section-title">SMARTER SPACES.<br><span class="gradient">BETTER TOMORROW.</span></h2>
+    <p style="color:var(--muted);line-height:1.9;">
+      A small step towards intelligent classrooms, responsible energy
+      usage and a more efficient learning environment.
+    </p>
+    <a href="#home" class="btn">BACK TO TOP ↑</a>
+  </div>
+</section>
+
+<footer>
+  <p>Designed by <span>SPARKX</span> | KPR Institute of Engineering and Technology</p>
+  <p style="margin-top:9px;">Smart Classroom Occupancy & Power Optimization</p>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+const topBtn = document.getElementById("topBtn");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  menuBtn.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+window.addEventListener("scroll", () => {
+  topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+</script>
+
+</body>
+</html>
